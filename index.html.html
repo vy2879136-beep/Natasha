@@ -1,0 +1,351 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>For Natasha - A Special Message</title>  
+  <style>  
+    * {  
+      box-sizing: border-box;  
+      margin: 0;  
+      padding: 0;  
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;  
+    }  body {  
+  min-height: 100vh;  
+  background: #0f0c20;  
+  color: #fff;  
+  display: flex;  
+  flex-direction: column;  
+  align-items: center;  
+  justify-content: center;  
+  overflow-x: hidden;  
+  padding: 20px;  
+  position: relative;  
+}  
+
+/* Floating Heart Background Animation */  
+.heart {  
+  position: fixed;  
+  color: rgba(236, 72, 153, 0.3);  
+  font-size: 20px;  
+  animation: floatUp 6s infinite linear;  
+  bottom: -10%;  
+  z-index: 1;  
+  pointer-events: none;  
+}  
+
+@keyframes floatUp {  
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }  
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }  
+}  
+
+/* Main Container */  
+.container {  
+  width: 100%;  
+  max-width: 500px;  
+  z-index: 10;  
+  position: relative;  
+}  
+
+/* Tab Navigation */  
+.tab-nav {  
+  display: flex;  
+  justify-content: center;  
+  gap: 10px;  
+  margin-bottom: 20px;  
+}  
+
+.tab-btn {  
+  background: rgba(255, 255, 255, 0.08);  
+  border: 1px solid rgba(255, 255, 255, 0.15);  
+  color: #cbd5e1;  
+  padding: 10px 18px;  
+  border-radius: 20px;  
+  cursor: pointer;  
+  font-weight: 600;  
+  font-size: 0.9rem;  
+  transition: all 0.3s ease;  
+}  
+
+.tab-btn.active {  
+  background: #ec4899;  
+  color: #fff;  
+  border-color: #ec4899;  
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);  
+}  
+
+/* Card Box */  
+.card-page {  
+  display: none;  
+  background: rgba(255, 255, 255, 0.05);  
+  border: 1px solid rgba(255, 255, 255, 0.12);  
+  border-radius: 24px;  
+  padding: 35px 30px;  
+  backdrop-filter: blur(16px);  
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);  
+  animation: fadeIn 0.5s ease-in-out forwards;  
+}  
+
+.card-page.active {  
+  display: block;  
+}  
+
+@keyframes fadeIn {  
+  from { opacity: 0; transform: translateY(10px); }  
+  to { opacity: 1; transform: translateY(0); }  
+}  
+
+.badge {  
+  display: inline-block;  
+  padding: 6px 14px;  
+  background: rgba(236, 72, 153, 0.15);  
+  border: 1px solid rgba(236, 72, 153, 0.35);  
+  border-radius: 20px;  
+  color: #f472b6;  
+  font-size: 0.8rem;  
+  font-weight: 600;  
+  letter-spacing: 1px;  
+  text-transform: uppercase;  
+  margin-bottom: 15px;  
+}  
+
+h1 {  
+  font-size: 2rem;  
+  margin-bottom: 12px;  
+  background: linear-gradient(135deg, #ffffff 0%, #f472b6 100%);  
+  -webkit-background-clip: text;  
+  -webkit-text-fill-color: transparent;  
+}  
+
+p {  
+  color: #94a3b8;  
+  line-height: 1.6;  
+  font-size: 1rem;  
+  margin-bottom: 20px;  
+}  
+
+/* Animated Moving Teddy Bear */  
+.teddy-box {  
+  text-align: center;  
+  background: rgba(236, 72, 153, 0.08);  
+  border: 1px dashed rgba(236, 72, 153, 0.3);  
+  border-radius: 20px;  
+  padding: 20px;  
+  margin: 20px 0;  
+}  
+
+.teddy-art {  
+  font-size: 2.5rem;  
+  display: inline-block;  
+  animation: bounce 2s infinite ease-in-out;  
+}  
+
+@keyframes bounce {  
+  0%, 100% { transform: translateY(0) scale(1); }  
+  50% { transform: translateY(-12px) scale(1.05); }  
+}  
+
+.teddy-caption {  
+  color: #f472b6;  
+  font-size: 0.9rem;  
+  margin-top: 8px;  
+  font-style: italic;  
+}  
+
+/* Reason List Cards */  
+.reason-card {  
+  background: rgba(255, 255, 255, 0.03);  
+  border: 1px solid rgba(255, 255, 255, 0.08);  
+  border-radius: 14px;  
+  padding: 15px 18px;  
+  margin-bottom: 12px;  
+  text-align: left;  
+}  
+
+.reason-title {  
+  color: #f472b6;  
+  font-weight: 700;  
+  font-size: 0.95rem;  
+  margin-bottom: 4px;  
+}  
+
+.reason-desc {  
+  color: #cbd5e1;  
+  font-size: 0.88rem;  
+}  
+
+/* Redeemable Coupons */  
+.coupon-card {  
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);  
+  border: 2px dashed #ec4899;  
+  border-radius: 16px;  
+  padding: 16px;  
+  margin-bottom: 15px;  
+  text-align: center;  
+}  
+
+.coupon-title {  
+  color: #fff;  
+  font-weight: 700;  
+  font-size: 1rem;  
+  margin-bottom: 5px;  
+}  
+
+.coupon-desc {  
+  color: #f472b6;  
+  font-size: 0.85rem;  
+  margin-bottom: 10px;  
+}  
+
+.coupon-btn {  
+  background: #ec4899;  
+  color: #fff;  
+  border: none;  
+  padding: 8px 18px;  
+  border-radius: 20px;  
+  font-size: 0.8rem;  
+  font-weight: 700;  
+  cursor: pointer;  
+  transition: background 0.3s;  
+}  
+
+.coupon-btn:hover {  
+  background: #be185d;  
+}  
+
+/* Navigation Action Buttons */  
+.action-btn {  
+  width: 100%;  
+  background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);  
+  color: #fff;  
+  border: none;  
+  padding: 14px;  
+  border-radius: 12px;  
+  font-weight: 700;  
+  font-size: 0.95rem;  
+  cursor: pointer;  
+  margin-top: 10px;  
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);  
+  transition: transform 0.2s;  
+}  
+
+.action-btn:hover {  
+  transform: translateY(-2px);  
+}
+
+  </style>  
+</head>  
+<body>    <div class="container">  
+    <!-- Tab Controls -->  
+    <div class="tab-nav">  
+      <button class="tab-btn active" onclick="switchPage(1)">Page 1</button>  
+      <button class="tab-btn" onclick="switchPage(2)">Page 2</button>  
+      <button class="tab-btn" onclick="switchPage(3)">Page 3</button>  
+    </div>  <!-- PAGE 1: Apology & Animated Teddy -->  
+<div class="card-page active" id="page1">  
+  <span class="badge">Page 01 • Dedicated to Natasha</span>  
+  <h1>I'm So Sorry, Natasha 🧸</h1>  
+  <p>I built this tiny corner of the web for you because a simple text couldn't hold how genuinely sorry I am. You mean far too much to me to let any misunderstanding linger.</p>  
+
+  <div class="teddy-box">  
+    <div class="teddy-art">ʕ•ᴥ•ʔ ⊃♥⊂ (•x•)</div>  
+    <div class="teddy-caption">"Teddy is delivering a giant hug to you!"</div>  
+  </div>  
+
+  <p style="font-style: italic; color: #f1f5f9; background: rgba(255,255,255,0.03); padding: 15px; border-left: 3px solid #ec4899; border-radius: 8px;">  
+    "Natasha, you bring light, fun, and laughter into my life. I hate knowing that I upset you. Please accept my deepest apology."  
+  </p>  
+
+  <button class="action-btn" onclick="switchPage(2)">Go to Page 2 ➔</button>  
+</div>  
+
+<!-- PAGE 2: 3 Things I Value About You -->  
+<div class="card-page" id="page2">  
+  <span class="badge">Page 02 • Why You Matter</span>  
+  <h1>3 Things I Value About You ✨</h1>  
+  <p>Whenever I think about us, these three special qualities always remind me why you're irreplaceable:</p>  
+
+  <div class="reason-card">  
+    <div class="reason-title">✨ 1. Your Kindness & Heart</div>  
+    <div class="reason-desc">You have a sweet, genuine soul that brightens up the room and makes people feel cared for.</div>  
+  </div>  
+
+  <div class="reason-card">  
+    <div class="reason-title">🌸 2. Your Infectious Smile</div>  
+    <div class="reason-desc">Seeing you happy is easily one of the best parts of my day, and I want to restore that smile.</div>  
+  </div>  
+
+  <div class="reason-card">  
+    <div class="reason-title">⭐ 3. Our Special Connection</div>  
+    <div class="reason-desc">Talking with you is effortless and fun. Our bond is something very precious to me.</div>  
+  </div>  
+
+  <div class="teddy-box" style="padding: 10px; margin: 15px 0;">  
+    <div class="teddy-art" style="font-size: 1.8rem;">(っˠ ˘ ˠ)っ 🧸</div>  
+    <div class="teddy-caption">"Teddy is keeping your smile safe!"</div>  
+  </div>  
+
+  <button class="action-btn" onclick="switchPage(3)">See Your Special Coupons ➔</button>  
+</div>  
+
+<!-- PAGE 3: Peace Coupons -->  
+<div class="card-page" id="page3">  
+  <span class="badge">Page 03 • Treats & Next Steps</span>  
+  <h1>Peace Coupons For Natasha 🎟️</h1>  
+  <p>These coupons are valid anytime you are ready to redeem them:</p>  
+
+  <div class="coupon-card">  
+    <div class="coupon-title">🧋 Coupon #1: Favorite Drink / Treat</div>  
+    <div class="coupon-desc">Redeemable for coffee, boba, or dessert on me!</div>  
+    <button class="coupon-btn" onclick="redeemCoupon('Favorite Drink/Treat')">Redeem Coupon</button>  
+  </div>  
+
+  <div class="coupon-card">  
+    <div class="coupon-title">🎬 Coupon #2: Movie or Fun Day</div>  
+    <div class="coupon-desc">A stress-free day out doing whatever you want to do.</div>  
+    <button class="coupon-btn" onclick="redeemCoupon('Movie/Fun Day')">Redeem Coupon</button>  
+  </div>  
+
+  <div class="coupon-card">  
+    <div class="coupon-title">🤝 Coupon #3: Unlimited Listening</div>  
+    <div class="coupon-desc">You vent or talk about anything while I give 100% attention.</div>  
+    <button class="coupon-btn" onclick="redeemCoupon('Listening Session')">Redeem Coupon</button>  
+  </div>  
+
+  <div style="text-align: center; margin-top: 20px;">  
+    <p style="color: #f472b6; font-weight: 700; margin-bottom: 5px;">Can we talk soon? 💌</p>  
+    <p style="font-size: 0.85rem;">Take all the time you need. I'm right here whenever you're ready!</p>  
+  </div>  
+</div>
+
+  </div>    <script>  
+    // Tab Switch Functionality  
+    function switchPage(pageNumber) {  
+      document.querySelectorAll('.card-page').forEach(page => page.classList.remove('active'));  
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));  
+  
+      document.getElementById(`page${pageNumber}`).classList.add('active');  
+      document.querySelectorAll('.tab-btn')[pageNumber - 1].classList.add('active');  
+    }  
+  
+    // Coupon Redeem Alert  
+    function redeemCoupon(couponName) {  
+      alert(`Coupon "${couponName}" Activated! Send me a screenshot of this to claim it anytime ❤️`);  
+    }  
+  
+    // Floating Hearts Creator  
+    function createHeart() {  
+      const heart = document.createElement('div');  
+      heart.classList.add('heart');  
+      heart.innerHTML = '❤️';  
+      heart.style.left = Math.random() * 100 + 'vw';  
+      heart.style.animationDuration = Math.random() * 3 + 3 + 's';  
+      heart.style.fontSize = Math.random() * 15 + 10 + 'px';  
+      document.body.appendChild(heart);  
+  
+      setTimeout(() => heart.remove(), 6000);  
+    }  
+  
+    setInterval(createHeart, 350);  
+  </script>  </body>  
+</html>   
+Is code ko vebsite me convert karna hindex.html ✅index.html ✅index.html ✅index.html ✅index.html ✅index.html ✅
